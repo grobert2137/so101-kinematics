@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "so101-kinematics"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["numpy", "matplotlib", "lerobot[core_scripts,feetech]"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["so101*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
