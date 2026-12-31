@@ -1,5 +1,7 @@
 import numpy as np
 
+
+
 class Rotation:
     @staticmethod
     def rz(psi):
@@ -87,6 +89,27 @@ class FK:
             T = T @ compute_A(*row)
             frames.append(T)
         return T, frames
+
+class Jacobian:
+    def T_to_RP(frames):
+        R = []
+        P = []
+        for frame in frames:
+            R.append(frame[:3, :3])
+            P.append(frame[:3, 3])
+        return R, P
+
+    def compute_J_ugly_method(frames):
+        R, P = Jacobian.T_to_RP(frames)
+
+        tool = P[-1]
+
+        Z = [matrix[:, 2] for matrix in R]
+    
+        J = np.vstack([np.column_stack([np.cross(Z[0], (P[-1]-P[0])), np.cross(Z[1],(P[-1]-P[1])), np.cross(Z[2],(P[-1]-P[2])), np.cross(Z[3],(P[-1]-P[3])), np.cross(Z[4],(P[-1]-P[4]))]),
+                      np.column_stack([Z[0],    Z[1],   Z[2],   Z[3],   Z[4]])])
+
+        return J
 
 class IK:
     None

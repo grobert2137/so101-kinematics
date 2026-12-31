@@ -2,9 +2,17 @@ import time
 import numpy as np
 from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 
-
 class Arm:
     JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
+
+    def dh_from_q(q):
+        return [
+            [-q[0],         116.6,  30.4, 90],
+            [76.0 - q[1],     0,   116.0,  0],
+            [-73.8 - q[2],    0,   135.0,  0],
+            [87.8 - q[3],     0,     0,   90],
+            [-q[4],         159.2,   0,    0],
+        ]
 
     def __init__(self, port, arm_id):
         config = SO101FollowerConfig(port=port, id=arm_id, max_relative_target=15.0, position_p_coefficient=32)
